@@ -24,6 +24,30 @@
           "value": "这个猜想联系了三个梅纳日命中多项式的系数，其下标间隔为一个素数。它要求整数整除关系对数列的所有下标和除三以外的所有素数都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible index is three, the admissible prime two gives shifts to five and seven, and the prime three is excluded. The totalization at row zero is outside this domain.",
+        "correspondence": {
+          "conclusion": "The prime divides the sum of the unshifted term, twice the term shifted by one prime step and the term shifted by two prime steps. Lean states this using the existence of an integer quotient.",
+          "correspondence": "Natural indices encode the stated integer range. Lean uses the same finite row sum, the coefficient at degree three and the same additive shifts and weights.",
+          "definitions": "The source Name and Offset sections specify the descending-order diagonal and its starting index. The companion row formula quoted in the pinned Blueprint fixes the rational polynomial used for coefficient extraction.",
+          "hypotheses": "The index ranges over integers from three onward. The other variable ranges over primes distinct from three and includes the prime two.",
+          "reviewer": "site-review-LEOIocgfGEYabT6mwdo23755aURTJukklHauu3-EjSs",
+          "scope": "The target covers the full June tenth prime-shift conjecture. Mathar’s first Formula entry and the June ninth conditional rounded expression are separate statements on the same sequence.",
+          "source_statement": "The third Formula entry of OEIS A000159, signed by Mark van Hoeij on June 10, 2019, asserts divisibility of the weighted sum at the base index and the first two prime shifts."
+        },
+        "dependencies": "The A000159 source gives the conjecture and offset. The companion row formula is quoted in the pinned Blueprint, and the target imports Mathlib for polynomials, finite sums and primality.",
+        "domains": "The polynomial is represented over the rationals to preserve the displayed coefficient formula. The divisibility witness lies in the integers, and the index and prime lie in the natural numbers.",
+        "evidence": {
+          "audit_sha256": "7cf8529add3602d0a43177f74fbe8d44faeb8d8aec0650696f5483a6d52d967c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bac68937487b40f89964b6b2008c53eca06eae2332a6dbbb62c30fbe0496f7e"
+        },
+        "nonvacuity": "Index three and prime two give an admissible pair, and the positive denominator bound holds over the finite sum for every admissible row.",
+        "preparer": "site-publication-f2a7f755a37facd344b708d9129057ed3c36a52d",
+        "reviewer": "site-review-LEOIocgfGEYabT6mwdo23755aURTJukklHauu3-EjSs",
+        "source_sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503",
+        "target_digest": "d384bf657f74f979d06444b584f96c16cadaeae4fce334c93cb669bbcf879926"
+      },
       "source": {
         "authors": [
           "Mark van Hoeij"
@@ -34,7 +58,7 @@
         "revision": "f2a7f755a37facd344b708d9129057ed3c36a52d",
         "sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d384bf657f74f979d06444b584f96c16cadaeae4fce334c93cb669bbcf879926"
     }
   }

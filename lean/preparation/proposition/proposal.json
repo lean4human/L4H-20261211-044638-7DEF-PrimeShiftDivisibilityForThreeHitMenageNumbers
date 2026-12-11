@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, let $a(n)$ be the coefficient of $t^3$ in the ménage hit polynomial\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$",
+      "id": "hit-polynomial",
+      "lean_fragment": "let hitPolynomial : ℕ → Polynomial ℚ := fun m =>\n    if m = 0 then 1\n    else\n      Finset.sum (Finset.range (m + 1)) fun k =>\n        Polynomial.C\n          (((2 * m : ℕ) : ℚ) / ((2 * m - k : ℕ) : ℚ) *\n            (Nat.choose (2 * m - k) k : ℚ) * (Nat.factorial (m - k) : ℚ)) *\n          (Polynomial.X - 1) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$, let $a(n)$ be the coefficient of $t^3$ in the ménage hit polynomial\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$\n\nThis is the term in row $n$ and column $n-3$ of OEIS A058087, whose rows list coefficients in descending order of degree. It defines the sequence OEIS A000159.",
+      "id": "degree-three-diagonal",
+      "lean_fragment": "let a : ℕ → ℚ := fun m => (hitPolynomial m).coeff 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mark van Hoeij conjectured that for every integer $n\\ge 3$ and every prime $p\\ne 3$,",
+      "id": "index-and-prime-domain",
+      "lean_fragment": "∀ n p : ℕ, 3 ≤ n → Nat.Prime p → p ≠ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np\\mid \\bigl(a(n)+2a(n+p)+a(n+2p)\\bigr).\n$$",
+      "id": "integer-divisibility",
+      "lean_fragment": "∃ q : ℤ, a n + 2 * a (n + p) + a (n + 2 * p) = (p : ℚ) * (q : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2a7f755a37facd344b708d9129057ed3c36a52d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation extracts the degree-three coefficients of an explicit finite row polynomial and expresses the conjecture for every index from three and every prime distinct from three through an integer quotient.",
+      "credit": "Mark van Hoeij proposed the conjecture in the third Formula entry of OEIS A000159 on June 10, 2019. The companion entry credits Irving Kaplansky and John Riordan for the row polynomial.",
+      "motivation": "The conjecture asks whether a prime other than three always divides the sum of three terms of the degree-three ménage hit coefficient sequence at indices spaced by that prime, with the middle term counted twice.",
+      "statement": "For each integer $n\\ge 3$, let $a(n)$ be the coefficient of $t^3$ in the ménage hit polynomial\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$\n\nThis is the term in row $n$ and column $n-3$ of OEIS A058087, whose rows list coefficients in descending order of degree. It defines the sequence OEIS A000159.\n\nMark van Hoeij conjectured that for every integer $n\\ge 3$ and every prime $p\\ne 3$,\n\n$$\np\\mid \\bigl(a(n)+2a(n+p)+a(n+2p)\\bigr).\n$$",
+      "title": "Prime-shift divisibility for three-hit ménage numbers"
+    },
+    "zh": {
+      "contribution": "Lean 用有限和定义各行多项式并取三次系数，从下标三起对每个下标和每个异于三的素数陈述结论。整数商表达原文所要求的整数整除关系。",
+      "credit": "Mark van Hoeij 于 2019 年 6 月 10 日在 OEIS A000159 的公式栏第三项提出此猜想。配套条目把定义数列所用的行多项式归功于 Irving Kaplansky 和 John Riordan。",
+      "motivation": "这个猜想考察梅纳日命中多项式的三次系数所成的数列。取下标依次相隔同一个素数的三项，把中间一项加倍，问所得和是否总能被该素数整除，其中素数三除外。",
+      "statement": "对每个整数 $n\\ge 3$，设 $a(n)$ 为梅纳日命中多项式 $U_n(t)$ 中 $t^3$ 的系数，其中\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$\n\nOEIS A058087 的每行按次数从高到低列出系数，因此 $a(n)$ 是该三角表第 $n$ 行、第 $n-3$ 列的项。这给出数列 OEIS A000159。\n\nMark van Hoeij 猜想，对每个整数 $n\\ge 3$ 和每个素数 $p\\ne 3$，都有\n\n$$\np\\mid \\bigl(a(n)+2a(n+p)+a(n+2p)\\bigr).\n$$",
+      "title": "三命中梅纳日数的素数平移整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-044638-7DEF-PrimeShiftDivisibilityForThreeHitMenageNumbers",
+  "review_scope": {
+    "boundary_cases": "The first admissible index is three, the admissible prime two gives shifts to five and seven, and the prime three is excluded. The totalization at row zero is outside this domain.",
+    "correspondence": {
+      "conclusion": "The prime divides the sum of the unshifted term, twice the term shifted by one prime step and the term shifted by two prime steps. Lean states this using the existence of an integer quotient.",
+      "correspondence": "Natural indices encode the stated integer range. Lean uses the same finite row sum, the coefficient at degree three and the same additive shifts and weights.",
+      "definitions": "The source Name and Offset sections specify the descending-order diagonal and its starting index. The companion row formula quoted in the pinned Blueprint fixes the rational polynomial used for coefficient extraction.",
+      "hypotheses": "The index ranges over integers from three onward. The other variable ranges over primes distinct from three and includes the prime two.",
+      "reviewer": "site-review-LEOIocgfGEYabT6mwdo23755aURTJukklHauu3-EjSs",
+      "scope": "The target covers the full June tenth prime-shift conjecture. Mathar’s first Formula entry and the June ninth conditional rounded expression are separate statements on the same sequence.",
+      "source_statement": "The third Formula entry of OEIS A000159, signed by Mark van Hoeij on June 10, 2019, asserts divisibility of the weighted sum at the base index and the first two prime shifts."
+    },
+    "dependencies": "The A000159 source gives the conjecture and offset. The companion row formula is quoted in the pinned Blueprint, and the target imports Mathlib for polynomials, finite sums and primality.",
+    "domains": "The polynomial is represented over the rationals to preserve the displayed coefficient formula. The divisibility witness lies in the integers, and the index and prime lie in the natural numbers.",
+    "nonvacuity": "Index three and prime two give an admissible pair, and the positive denominator bound holds over the finite sum for every admissible row.",
+    "preparer": "site-publication-f2a7f755a37facd344b708d9129057ed3c36a52d",
+    "reviewer": "site-review-LEOIocgfGEYabT6mwdo23755aURTJukklHauu3-EjSs",
+    "source_sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503",
+    "target_digest": "d384bf657f74f979d06444b584f96c16cadaeae4fce334c93cb669bbcf879926"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark van Hoeij"
+    ],
+    "locator": "Third entry in the Formula section of OEIS entry A000159, dated June 10, 2019.",
+    "path": "README.md",
+    "prior_credit": "Mark van Hoeij proposed the divisibility conjecture in OEIS. The ménage hit polynomial used to define the sequence is credited to Irving Kaplansky and John Riordan in the Formula section of the companion OEIS entry.",
+    "revision": "f2a7f755a37facd344b708d9129057ed3c36a52d",
+    "sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503"
+  },
+  "source_digest": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503",
+  "sources": {
+    "README.md": {
+      "sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hitPolynomial : ℕ → Polynomial ℚ := fun m =>\n    if m = 0 then 1\n    else\n      Finset.sum (Finset.range (m + 1)) fun k =>\n        Polynomial.C\n          (((2 * m : ℕ) : ℚ) / ((2 * m - k : ℕ) : ℚ) *\n            (Nat.choose (2 * m - k) k : ℚ) * (Nat.factorial (m - k) : ℚ)) *\n          (Polynomial.X - 1) ^ k\n  let a : ℕ → ℚ := fun m => (hitPolynomial m).coeff 3\n  ∀ n p : ℕ, 3 ≤ n → Nat.Prime p → p ≠ 3 →\n    ∃ q : ℤ, a n + 2 * a (n + p) + a (n + 2 * p) = (p : ℚ) * (q : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "d384bf657f74f979d06444b584f96c16cadaeae4fce334c93cb669bbcf879926"
+  },
+  "target_id": "proposition"
+}
