@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-044638-7DEF-PrimeShiftDivisibilityForThreeHitMenageNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, let $a(n)$ be the coefficient of $t^3$ in the ménage hit polynomial\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$\n\nThis is the term in row $n$ and column $n-3$ of OEIS A058087, whose rows list coefficients in descending order of degree. It defines the sequence OEIS A000159.\n\nMark van Hoeij conjectured that for every integer $n\\ge 3$ and every prime $p\\ne 3$,\n\n$$\np\\mid \\bigl(a(n)+2a(n+p)+a(n+2p)\\bigr).\n$$",
+          "title": "Prime-shift divisibility for three-hit ménage numbers",
+          "value": "The conjecture relates three coefficients of ménage hit polynomials at indices spaced by a prime. It asks for a uniform divisibility law across all indices of the sequence and all primes other than three."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，设 $a(n)$ 为梅纳日命中多项式 $U_n(t)$ 中 $t^3$ 的系数，其中\n\n$$\nU_n(t)=\\sum_{k=0}^n \\frac{2n}{2n-k}\\binom{2n-k}{k}(n-k)!(t-1)^k.\n$$\n\nOEIS A058087 的每行按次数从高到低列出系数，因此 $a(n)$ 是该三角表第 $n$ 行、第 $n-3$ 列的项。这给出数列 OEIS A000159。\n\nMark van Hoeij 猜想，对每个整数 $n\\ge 3$ 和每个素数 $p\\ne 3$，都有\n\n$$\np\\mid \\bigl(a(n)+2a(n+p)+a(n+2p)\\bigr).\n$$",
+          "title": "三命中梅纳日数的素数平移整除猜想",
+          "value": "这个猜想联系了三个梅纳日命中多项式的系数，其下标间隔为一个素数。它要求整数整除关系对数列的所有下标和除三以外的所有素数都成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark van Hoeij"
+        ],
+        "locator": "Third entry in the Formula section of OEIS entry A000159, dated June 10, 2019.",
+        "path": "README.md",
+        "prior_credit": "Mark van Hoeij proposed the divisibility conjecture in OEIS. The ménage hit polynomial used to define the sequence is credited to Irving Kaplansky and John Riordan in the Formula section of the companion OEIS entry.",
+        "revision": "f2a7f755a37facd344b708d9129057ed3c36a52d",
+        "sha256": "71ae8b6a6f357cce8b433bfd0feb4bb38719f288b474e9934d06ac927080b503"
+      },
+      "state": "preparing",
+      "target_digest": "d384bf657f74f979d06444b584f96c16cadaeae4fce334c93cb669bbcf879926"
+    }
+  }
 }
